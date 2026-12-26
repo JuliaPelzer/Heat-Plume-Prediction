@@ -1,0 +1,9 @@
+# Python bytecode cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# downloaded / prepared data and trained models
+/datasets
+/datasets_prep
+/models

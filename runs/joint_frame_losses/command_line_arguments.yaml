@@ -1,0 +1,61 @@
+pipeline: e2e
+case: finetune
+data_prep: null
+data_raw: ../datasets/dataset_giant_100hp_varyK
+destination: null
+device: cuda
+subdomain: false
+model: null
+model_v: ../models/BEST_predict_v_v4
+model_T: ../models/BEST_predict_T_add_s_outer
+unet_args_T:
+  kernel_size: 4
+epochs: 40
+stage1_epochs: 0
+inputs: pki
+outputs: t
+notes: joint + frame losses
+visualize: true
+randomK: true
+t_steps: 10000
+sigma: 1.0
+fade_mode: absolute
+lr_schedule:
+  0: 0.0001
+clip_grad: 10000.0
+lambda_traj: 0
+lambda_N: 1.0
+lambda_TOF: 0.3
+seed_mode: random
+n_seeds: 200
+seed_hp_offsets: false
+resample_seeds_each_epoch: true
+seed_rng: 0
+frame_ds_cells: 0.5
+frame_eps: p5
+tof_floor: null
+tof_checkpoint_cells: 50
+well_mask_mode: fixed
+well_mask_radius: 5
+well_mask_c: 1.0
+seed_max_length_cells: null
+log_frame_metrics: true
+lambda_v: 0.01
+val_loss: Huber
+val_loss_with_v: false
+detach_direct_v: true
+detach_trajectory: false
+compile: true
+stage1_force: false
+bn_reestimate: false
+freeze_bn: none
+grad_diag: false
+grad_diag_only: false
+pipeline_plot_every: 0
+pipeline_plot_max: 40
+v_blur: 1.0
+v_blur_end: 1.0
+order_data:
+  - 0
+  - 1
+  - 2
