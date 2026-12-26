@@ -40,7 +40,7 @@ from postprocessing.thesis import scaling_fields as sf
 
 ROOT = (CODE_DIR / "../..").resolve()   # Bachelorarbeit/
 OUT = ROOT / "final_praesentation" / "fig" / "pres"
-PREP = ROOT / "datasets_prep"
+PREP = (CODE_DIR / "../datasets_prep").resolve()
 PKI = PREP / "dataset_giant_100hp_varyK inputs_pki outputs_xy"
 FOR_S = PREP / "dataset_giant_100hp_varyK inputs_ixyk outputs_t for_s"
 TRAIN_RUN = "RUN_1.pt"          # training simulation (data 0)

@@ -24,7 +24,7 @@ from processing.loss_fcts import E2ELoss
 from processing.networks.lgcnn_e2e import LGCNNEndToEnd
 from processing.networks.unetVariants import UNetNoPad2
 
-PATH_DATA_PREP = Path(__file__).parents[2] / "datasets_prep"
+PATH_DATA_PREP = Path(__file__).parents[1] / "datasets_prep"
 DATASET_NAME = "dataset_giant_100hp_varyK"
 CROP = 640
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"

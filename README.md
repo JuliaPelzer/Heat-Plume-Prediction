@@ -3,8 +3,25 @@ This repository contains code for hyperparameter optimization and training of LG
 
 It is based on the original code of Pelzer et al., https://github.com/JuliaPelzer/Heat-Plume-Prediction/tree/AllIn1/LGCNN/release25, and extends it by an end-to-end training of the LGCNN: the streamline calculation (Step 2) is differentiable, so that CNN1 (Step 1) and CNN2 (Step 3) can be trained jointly on the temperature loss, optionally with additional losses on the streamlines.
 
-Pre-trained models and raw datasets are part of the supplementary material of the research. The preparation of the datasets for the first step or the full pipeline is done automatically, when `main.py` is run and the datasets is not yet prepared or not in the correct folder (see below). For Step 3, the data has to be prepared manually, see Step 2.
-The trained models can be found at: https://doi.org/10.18419/DARUS-6683
+The Pre-trained models (https://doi.org/10.18419/DARUS-5080) and raw datasets (https://doi.org/10.18419/DARUS-4156) are part of the supplementary material of the research.
+
+The dataset contains 3 data points + one scaling data point of synthetic permeability fields k together with simulation results of Pflotran. The first datapoint is used for training, the second for validation and the third for testing.
+Each datapoint is structured the following way:
+
+| Letter | Field | Description |
+|---|---|---|
+| `p` | Liquid Pressure [Pa] | initial pressure field (0 years) |
+| `k` | Permeability X [m^2] | permeability field |
+| `i` | Material ID | positions of the heat pumps |
+| `x`, `y` | Liquid X-/Y-Velocity [m_per_y] | velocities $v_x$, $v_y$ after 27.5 years |
+| `d` | Streamlines Faded [-] | streamlines starting at the heat pumps ($s$), calculated in Step 2 |
+| `c` (`s_outer`) | Streamlines Faded Outer [-] | streamlines starting 10 cells to either side of the heat pumps ($s_o$), calculated in Step 2 |
+| `t` | Temperature [C] | temperature $T$ after 27.5 years |
+
+The letters are combined in the names of the prepared datasets: Step 1 predicts `xy` from `pki`, Step 3 predicts `t` from `ixydkc` (in the folder names `ixydk+s_outer`), and the end-to-end model predicts `t` from `pki`.
+
+The preparation of the datasets for the first step or the full pipeline is done automatically, when `main.py` is run and the datasets is not yet prepared or not in the correct folder (see below). For Step 3, the data has to be prepared manually, see Step 2.
+The trained models of the end-to-end training can be found at: https://doi.org/10.18419/DARUS-6683
 
 ## Table of Contents
 1. Some important files
@@ -23,7 +40,7 @@ The trained models can be found at: https://doi.org/10.18419/DARUS-6683
 - **`processing/loss_fcts.py`**: Loss functions, incl. the trajectory loss and the streamline-frame losses ($L_N$, $L_{TOF}$).
 - **`eval_metrics.py`**: Computes metrics for the train, test, validation, and scaling datasets using a given model.
 - **`eval_scaling_e2e.py`**: Computes the metrics of an end-to-end model on the scaling, validation or test dataset.
-- **`postprocessing/thesis/`**, **`postprocessing/presentation/`**: Scripts for the figures and tables of the thesis and the figures of the final presentation.
+- **`postprocessing/thesis/`**, **`postprocessing/presentation/`**: Scripts to generate the figures and tables of the thesis and the figures of the final presentation. The Tables are also at the End of this README.md
 - **`default_HPS_options.yaml`**: Defines the default search ranges for hyperparameter optimization. Needs to be copied to the hyperparameter search folder and renamed to `HPS_options.yaml` to be used, also used for setting the model parameters if no hyperparameter search is performed.
 - **`runs/example`**: Contains example files for the command line arguments and hyperparameters. These files need to be copied to the folder where a new model is trained.
 - **`runs/`**: The other folders contain the configurations of the end-to-end runs of the results (see Results) and of the hyperparameter searches.
@@ -31,17 +48,23 @@ The trained models can be found at: https://doi.org/10.18419/DARUS-6683
 ## Getting started
 - install the requirements: via`pip install -r requirements.txt`
 - download the raw datasets, optional: trained models
-- make separate folders for the raw and prepared datasets and the models, e.g., `datasets`, `datasets_prep` and `runs` as in the example
+- unpack them into the following folders inside the repository:
+
+      Heat-Plume-Prediction/
+      ├── code/
+      ├── datasets/        raw datasets, e.g., datasets/dataset_giant_100hp_varyK, datasets/giant_double_100hp_v2
+      ├── datasets_prep/   prepared datasets, filled by the code
+      ├── models/          trained models of the paper: models/BEST_predict_v_v4, models/BEST_predict_T_add_s_outer
+      └── runs/            configurations and results of the trainings
+
 - `cd` into the code folder
 
 ## Training of LGCNN (or another model)
-Check the path variables
+If you use other folders than the ones above, change the path variables (relative to `code/`)
 
-    PATH_DATA_RAW = Path("../datasets") # TODO: change to your path
-    PATH_DATA_PREP = Path("../datasets_prep") # TODO: change to your path
-    PATH_MODELS_DIR = Path("../runs") # TODO: change to your path
-
-in `main.py` and `LGCNN_step2.py`.
+- in `main.py`: `PATH_DATA_PREP` (`../datasets_prep`) and `PATH_MODELS_DIR` (`../runs`); the raw dataset is set by `data_raw` in `command_line_arguments.yaml`
+- in `LGCNN_step2.py`: `PATH_DATA_RAW` (`../datasets`), `PATH_DATA_PREP` (`../datasets_prep`) and `PATH_MODELS_DIR` (`../models`, the folder of the Step 1 model; set it to `../runs` to use a model you trained yourself)
+- in `LGCNN_e2e_inference.py` and `eval_scaling_e2e.py`: the same variables
 
 ### Step 1 (predict v)
 - make a new folder for the model in `runs/`, e.g., `NAME_OF_DIR_PREDICT_V`

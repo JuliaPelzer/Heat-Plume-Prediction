@@ -31,7 +31,7 @@ from step2_streamlines.streamlines_helpers import (build_velocity_grid, calc_str
                                                    draw_streamlines_soft, extend_inputs_dims,
                                                    make_streamlines_gradients)
 
-PATH_DATA_PREP = Path(__file__).parents[3] / "datasets_prep"  # ../datasets_prep as in LGCNN_step2
+PATH_DATA_PREP = Path(__file__).parents[2] / "datasets_prep"  # ../datasets_prep as in LGCNN_step2
 DATASET_NAME = "dataset_giant_100hp_varyK"
 RANDOM_K = True
 

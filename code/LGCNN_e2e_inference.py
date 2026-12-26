@@ -2,7 +2,7 @@
 Inference for the end-to-end LGCNN: pki -> CNN1 -> streamlines -> CNN2 -> T in one forward pass.
 
 Usage:
-    python LGCNN_e2e_inference.py --run joint_frame_losses[--datapoint 2] [--device cuda]
+    python LGCNN_e2e_inference.py --run joint_frame_losses [--datapoint 2] [--device cuda]
 
 --run: name of the trained run dir under ../runs (needs model.pt + command_line_arguments.yaml
        + HPS_options.yaml). --datapoint: index into the prepared run ids (default 2 = test).
@@ -18,7 +18,7 @@ from processing.training import load_hyperparams
 from processing.training_e2e import build_e2e_model, evaluate_e2e, visualize_e2e
 from utils.utils_args import read_cla, save_yaml
 
-PATH_DATA_PREP = Path("../../datasets_prep")  # TODO: change to your path
+PATH_DATA_PREP = Path("../datasets_prep")  # TODO: change to your path
 PATH_MODELS_DIR = Path("../runs")          # TODO: change to your path
 
 if __name__ == "__main__":

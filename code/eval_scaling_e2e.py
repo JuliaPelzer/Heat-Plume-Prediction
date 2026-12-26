@@ -4,7 +4,7 @@
 (order_data[1]) or test datapoint (order_data[2]).
 
 Usage (from code/):
-    python eval_scaling_e2e.py --run ../runs/joint_frame_losses[--split scaling|val|test] [--device cuda] [--force]
+    python eval_scaling_e2e.py --run ../runs/joint_frame_losses [--split scaling|val|test] [--device cuda] [--force]
                                [--save_fields]
 
 --run: the run dir (needs model.pt + command_line_arguments.yaml + HPS_options.yaml), or its name
@@ -47,8 +47,8 @@ from processing.training_e2e import (build_e2e_model, build_frame_losses, evalua
 from utils.utils_args import read_cla, save_yaml
 
 CODE_DIR = Path(__file__).resolve().parent
-PATH_DATA_PREP = CODE_DIR / "../../datasets_prep"  # TODO: change to your path (same as main.py)
-PATH_DATA_RAW = CODE_DIR / "../../datasets"        # TODO: change to your path
+PATH_DATA_PREP = CODE_DIR / "../datasets_prep"  # TODO: change to your path (same as main.py)
+PATH_DATA_RAW = CODE_DIR / "../datasets"        # TODO: change to your path
 PATH_MODELS_DIR = CODE_DIR / "../runs"
 SCALING_DATASET = "giant_double_100hp_v2"
 OUT_SUBDIR = "scaling_test"

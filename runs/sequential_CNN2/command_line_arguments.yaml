@@ -2,7 +2,7 @@ activation_fct: ReLU
 batchsize: 20
 bool_cutouts: true
 case: train
-data_prep: ../../datasets_prep/dataset_giant_100hp_varyK inputs_ixydk+s_outer outputs_t prep_with_BEST_predict_v_v4 RK45
+data_prep: ../datasets_prep/dataset_giant_100hp_varyK inputs_ixydk+s_outer outputs_t prep_with_BEST_predict_v_v4 RK45
 data_raw: ../datasets/dataset_giant_100hp_varyK
 depth: 4
 destination: null

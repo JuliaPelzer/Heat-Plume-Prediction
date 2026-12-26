@@ -12,8 +12,8 @@ subdomain: false   # true = one hardcoded 736^2 window instead of the full field
 # CNN1 and CNN2 are loaded from two separately trained runs (paths relative to code/) instead of
 # one end-to-end checkpoint (model:).
 model: null
-model_v: ../../models/BEST_predict_v_v4
-model_T: ../../models/BEST_predict_T_add_s_outer
+model_v: ../models/BEST_predict_v_v4
+model_T: ../models/BEST_predict_T_add_s_outer
 #model_v: ../runs/baseline_v   # alternative: the retrained baselines of this repo
 #model_T: ../runs/baseline_T
 unet_args_T:       # CNN2's architecture where it differs from CNN1's (HPS_options.yaml)

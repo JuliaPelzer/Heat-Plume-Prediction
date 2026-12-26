@@ -10,7 +10,7 @@ model: null
 #   ck = torch.load('../runs/frame_CNN1_alone/model.pt')
 #   torch.save({k[7:]: t for k, t in ck.items() if k.startswith('unet_v.')}, '../runs/frame_CNN1_alone/cnn1/model.pt')
 model_v: ../runs/frame_CNN1_alone/cnn1
-model_T: ../../models/BEST_predict_T_add_s_outer
+model_T: ../models/BEST_predict_T_add_s_outer
 unet_args_T:
   kernel_size: 4
 epochs: 40

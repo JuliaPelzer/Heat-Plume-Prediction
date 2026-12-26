@@ -135,7 +135,7 @@ def main():
                          "the synthetic one - this is where the exploding-gradient question is "
                          "actually decided")
     ap.add_argument("--prep", type=Path,
-                    default=Path("../../datasets_prep/dataset_giant_100hp_varyK inputs_pki outputs_xy"))
+                    default=Path("../datasets_prep/dataset_giant_100hp_varyK inputs_pki outputs_xy"))
     ap.add_argument("--crop", type=int, default=768,
                     help="with --real: window of the 2560^2 field kept around the seed. Each "
                          "backward through sample_velocity allocates a zero buffer the size of the "

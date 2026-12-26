@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 
 from postprocessing.thesis.common import CODE_DIR, FIGURES, save
 
-PREP = (CODE_DIR / "../../datasets_prep").resolve()
+PREP = (CODE_DIR / "../datasets_prep").resolve()
 PKI = PREP / "dataset_giant_100hp_varyK inputs_pki outputs_xy"          # inputs p, k, i; labels v_x, v_y
 FOR_S = PREP / "dataset_giant_100hp_varyK inputs_ixyk outputs_t for_s"  # label T
 RUN = "RUN_1.pt"     # training simulation (data 0)

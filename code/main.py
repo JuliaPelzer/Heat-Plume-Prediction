@@ -6,13 +6,21 @@ from processing.training import training, run
 from processing.training_e2e import training_e2e, run_e2e
 from utils.utils_args import read_cla
 
-PATH_DATA_PREP = Path("../../datasets_prep") # TODO: change to your path
+PATH_DATA_PREP = Path("../datasets_prep") # TODO: change to your path
 PATH_MODELS_DIR = Path("../runs") # TODO: change to your path
+
+def str_to_bool(value: str) -> bool:
+    """argparse type for True/False (type=bool would turn every non-empty string, also "False", into True)"""
+    if value.lower() in ("true", "1", "yes"):
+        return True
+    if value.lower() in ("false", "0", "no"):
+        return False
+    raise argparse.ArgumentTypeError(f"expected True or False, got {value!r}")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--destination", type=str, default=None)
-    parser.add_argument("--hsearch", type=bool, default=False)
+    parser.add_argument("--hsearch", type=str_to_bool, default=False)
     args = parser.parse_args()
     args = vars(args)
     hsearch = args["hsearch"]

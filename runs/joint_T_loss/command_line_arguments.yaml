@@ -6,8 +6,8 @@ destination: null
 device: cuda
 subdomain: false
 model: null
-model_v: ../../models/BEST_predict_v_v4
-model_T: ../../models/BEST_predict_T_add_s_outer
+model_v: ../models/BEST_predict_v_v4
+model_T: ../models/BEST_predict_T_add_s_outer
 unet_args_T:
   kernel_size: 4
 epochs: 30

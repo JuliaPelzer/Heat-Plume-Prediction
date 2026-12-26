@@ -30,7 +30,7 @@ from step2_streamlines.streamlines_helpers import STREAMLINE_CELL_SIZE
 
 torch.set_default_dtype(torch.float64)
 H, W = 96, 112
-DATA_RAW = Path(__file__).parents[2] / "datasets" / "dataset_giant_100hp_varyK"
+DATA_RAW = Path(__file__).parents[1] / "datasets" / "dataset_giant_100hp_varyK"
 
 
 def stub(hp, randomK=False, training=True):

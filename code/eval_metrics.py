@@ -339,15 +339,15 @@ def plot_metrics(metrics, title):
 if __name__=="__main__":
 
     # calculate metrics for one model.
-    # IMPORTANT: the model and the prepared dataset must match in their channels, e.g. (baseline, run from repo root):
-    #   step 1 isolated:  runs/baseline_v + "... inputs_pki outputs_xy"                                    (pki -> v)
-    #   step 3 isolated:  runs/baseline_T + "... inputs_ixydk+s_outer outputs_t"                           (T on simulated v)
-    #   full pipeline:    runs/baseline_T + "... inputs_ixydk+s_outer outputs_t prep_with_baseline_v RK45" (T on predicted v)
+    # IMPORTANT: the model and the prepared dataset must match in their channels, e.g. (baseline, run from code/):
+    #   step 1 isolated:  ../runs/baseline_v + "... inputs_pki outputs_xy"                                    (pki -> v)
+    #   step 3 isolated:  ../runs/baseline_T + "... inputs_ixydk+s_outer outputs_t"                           (T on simulated v)
+    #   full pipeline:    ../runs/baseline_T + "... inputs_ixydk+s_outer outputs_t prep_with_baseline_v RK45" (T on predicted v)
     # Override the defaults from the command line, e.g.
-    #   python eval_metrics.py --model runs/baseline_v --data "../datasets_prep/dataset_giant_100hp_varyK inputs_pki outputs_xy"
+    #   python eval_metrics.py --model ../runs/baseline_v --data "../datasets_prep/dataset_giant_100hp_varyK inputs_pki outputs_xy"
     parser = argparse.ArgumentParser(description="Paper-style metrics for one trained model.")
     parser.add_argument("--model", type=Path,
-                        default=Path("runs/baseline_T"))
+                        default=Path("../runs/baseline_T"))
     parser.add_argument("--data", type=Path,
                         default=Path("../datasets_prep/dataset_giant_100hp_varyK inputs_ixydk+s_outer outputs_t prep_with_baseline_v RK45"))
     parser.add_argument("--destination", type=Path, default=None, help="default: the model directory")

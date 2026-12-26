@@ -6,7 +6,7 @@ destination: null
 device: cuda
 subdomain: false
 epochs: 500
-model_v: ../../models/BEST_predict_v_v4
+model_v: ../models/BEST_predict_v_v4
 stage1_epochs: 50
 lr_stage2: 0.0001
 lr_schedule:

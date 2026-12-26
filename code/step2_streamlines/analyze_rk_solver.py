@@ -263,7 +263,7 @@ def banner(s):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--prep", type=Path,
-                    default=Path("../../datasets_prep/dataset_giant_100hp_varyK inputs_pki outputs_xy"))
+                    default=Path("../datasets_prep/dataset_giant_100hp_varyK inputs_pki outputs_xy"))
     ap.add_argument("--run", default="RUN_1.pt")
     ap.add_argument("--randomK", type=int, default=1, help="1 for the varyK datasets")
     ap.add_argument("--lines", type=int, default=16, help="streamlines used for the reference-based tests")
